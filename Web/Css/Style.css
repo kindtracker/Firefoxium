@@ -1,0 +1,50 @@
+:root {
+  --SidebarWidth: 64px;
+  --TopbarHeight: 24px;
+  --ArrowLeft: calc(var(--TopbarHeight) / 2);
+  --ArrowMargin: 4px;
+}
+
+body {
+  margin: 0;
+  background-color: #432a2a;
+  overflow: hidden;
+}
+
+.Sidebar {
+  position: absolute;
+  left: 0;
+  top: var(--TopbarHeight);
+  width: var(--SidebarWidth);
+  height: calc(100vh - var(--TopbarHeight));
+  background-color: #382323;
+}
+
+.Topbar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: var(--TopbarHeight);
+  background-color: #382323;
+}
+
+.Topbar i {
+  position: relative;
+  color: #675151 !important;
+  left: var(--ArrowLeft);
+  top: calc(var(--TopbarHeight) - 0);
+  font-size: calc(var(--TopbarHeight) / 2);
+  margin-left: var(--ArrowMargin);
+}
+
+.TabContent {
+  position: absolute;
+  border-left: #433132 2px solid;
+  border-top: #433132 2px solid;
+  border-top-left-radius: 24px;
+  left: var(--SidebarWidth);
+  top: var(--TopbarHeight);
+  width: 100vw;
+  height: 100vh;
+}
