@@ -7,8 +7,8 @@
   --Text: #fff;
   --Font: "Inter", Arial, Helvetica, sans-serif;
 
-  --TabSizeScale: calc(var(--SidebarWidth) / 128px);
-  --TabFontSize: calc(var(--TabSizeScale) * 18px);
+  --TabSizeScale: calc(var(--SidebarWidth) / (128px - 16px));
+  --TabFontSize: calc(var(--TabSizeScale) * 14px);
   --TabImageSize: calc(var(--TabSizeScale) * 16px);
 }
 
@@ -44,6 +44,13 @@ body {
   font-family: var(--Font);
   overflow: hidden;
   white-space: nowrap;
+  border-radius: 6px;
+}
+
+.Tab:hover {
+  background-color: #432a2a;
+  cursor: default;
+  user-select: none;
 }
 
 .Tab img {
@@ -52,12 +59,19 @@ body {
   flex-shrink: 0;
   object-fit: contain;
   margin-right: 4px;
+  margin-left: 4px;
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+.Tab img:not([src]) {
+  visibility: hidden;
+  width: 0;
 }
 
 .Tab span {
   flex: 1;
   min-width: 0;
-
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
