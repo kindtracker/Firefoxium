@@ -1,14 +1,26 @@
 :root {
-  --SidebarWidth: 64px;
+  --SidebarWidth: calc(64px * 2);
   --TopbarHeight: 24px;
   --ArrowLeft: calc(var(--TopbarHeight) / 2);
   --ArrowMargin: 4px;
+
+  --Text: #fff;
+  --Font: "Inter", Arial, Helvetica, sans-serif;
+
+  --TabSizeScale: calc(var(--SidebarWidth) / 128px);
+  --TabFontSize: calc(var(--TabSizeScale) * 18px);
+  --TabImageSize: calc(var(--TabSizeScale) * 16px);
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
   background-color: #432a2a;
   overflow: hidden;
+  font-family: var(--Font);
 }
 
 .Sidebar {
@@ -18,6 +30,37 @@ body {
   width: var(--SidebarWidth);
   height: calc(100vh - var(--TopbarHeight));
   background-color: #382323;
+  overflow-x: hidden;
+}
+
+.Tab {
+  display: flex;
+  align-items: center;
+  width: calc(100% - 8px);
+  margin-left: 4px;
+  margin-right: 4px;
+  font-size: var(--TabFontSize);
+  color: var(--Text);
+  font-family: var(--Font);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.Tab img {
+  width: var(--TabImageSize);
+  height: var(--TabImageSize);
+  flex-shrink: 0;
+  object-fit: contain;
+  margin-right: 4px;
+}
+
+.Tab span {
+  flex: 1;
+  min-width: 0;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .Topbar {
@@ -33,7 +76,7 @@ body {
   position: relative;
   color: #675151 !important;
   left: var(--ArrowLeft);
-  top: calc(var(--TopbarHeight) - 0);
+  top: 0;
   font-size: calc(var(--TopbarHeight) / 2);
   margin-left: var(--ArrowMargin);
 }
@@ -45,6 +88,7 @@ body {
   border-top-left-radius: 24px;
   left: var(--SidebarWidth);
   top: var(--TopbarHeight);
-  width: 100vw;
-  height: 100vh;
+  width: calc(100vw - var(--SidebarWidth));
+  height: calc(100vh - var(--TopbarHeight));
+  overflow: auto;
 }
